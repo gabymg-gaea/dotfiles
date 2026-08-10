@@ -6,5 +6,8 @@ return {
       		"MunifTanjim/nui.nvim",
       		"nvim-tree/nvim-web-devicons",
     	},
-    	lazy = false,
+	config = function ()
+		vim.keymap.set('n', '<C-n>', ':Neotree<CR>', {})
+	end,
+    	lazy = false
 }
