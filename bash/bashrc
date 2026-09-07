@@ -77,7 +77,7 @@ git_prompt() {
 	fi
 	
 	if [ -n "$branch" ]; then
-		printf ' (%s%s)' "$branch" "$dirty
+		printf ' (%s%s)' "$branch" "$dirty"
 	fi
 }
 
