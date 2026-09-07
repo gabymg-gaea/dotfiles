@@ -6,7 +6,9 @@ case $- in
     *) return ;;
 esac
 
+###############################################################################
 # History
+###############################################################################
 HISTCONTROL=ignoreboth
 HISTSIZE=1000
 HISTFILESIZE=2000
@@ -15,7 +17,9 @@ shopt -s histappend
 # Keep terminal dimensions up to date.
 shopt -s checkwinsize
 
+###############################################################################
 # Colors
+###############################################################################
 if command -v dircolors >/dev/null 2>&1; then
     if [ -r ~/.dircolors ]; then
         eval "$(dircolors -b ~/.dircolors)"
@@ -27,17 +31,23 @@ fi
 alias ls='ls --color=auto'
 alias grep='grep --color=auto'
 
+###############################################################################
 # Convenience aliases
+###############################################################################
 alias ll='ls -alF'
 alias la='ls -A'
 alias l='ls -CF'
 
+###############################################################################
 # Personal aliases
+###############################################################################
 if [ -f ~/.bash_aliases ]; then
     . ~/.bash_aliases
 fi
 
+###############################################################################
 # Bash completion
+###############################################################################
 if ! shopt -oq posix; then
     if [ -r /usr/share/bash-completion/bash_completion ]; then
         . /usr/share/bash-completion/bash_completion
@@ -46,10 +56,14 @@ if ! shopt -oq posix; then
     fi
 fi
 
+###############################################################################
 # Rust
+###############################################################################
 export PATH="$HOME/.cargo/bin:$PATH"
 
+###############################################################################
 # Prompt
+###############################################################################
 git_prompt() {
 	local branch
 	local status
@@ -63,7 +77,7 @@ git_prompt() {
 	fi
 	
 	if [ -n "$branch" ]; then
-		printf ' (%s%s)' "$branch" "$dirty"
+		printf ' (%s%s)' "$branch" "$dirty
 	fi
 }
 
