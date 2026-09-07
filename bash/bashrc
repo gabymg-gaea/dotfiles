@@ -51,9 +51,19 @@ export PATH="$HOME/.cargo/bin:$PATH"
 
 # Prompt
 git_prompt() {
+	local branch
+	local status
+	local dirty=""
+
+	status=$(git status --porcelain 2>/dev/null)
 	branch=$(git branch --show-current 2>/dev/null)
+
+	if [ -n "$status" ]; then
+		dirty="*"
+	fi
+	
 	if [ -n "$branch" ]; then
-		printf ' (%s)' "$branch"
+		printf ' (%s%s)' "$branch" "$dirty"
 	fi
 }
 
