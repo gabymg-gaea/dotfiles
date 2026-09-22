@@ -51,6 +51,10 @@ output * bg ~/.config/sway/wallpapers/case-1600x900.png fill
 #
 gaps inner 8
 
+### Startup
+#
+exec $term
+
 ### Key bindings
 #
 # Basics:
